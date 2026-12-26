@@ -1,0 +1,18 @@
+local MINUTES = 60
+local LOCK_SECONDS = 7
+local busy = false
+
+local function unlock()
+    busy = false
+    return true
+end
+
+function pass_time(obj_id)
+    if busy then return end
+    busy = true
+    CreateTimeEvent("emhf_billiard", "unlock", LOCK_SECONDS, unlock)
+
+    hide_hud_inventory()
+    level.change_game_time(0, 0, MINUTES)
+    level.add_pp_effector("fade_nine_sec.ppe", 8551213, false)
+end
